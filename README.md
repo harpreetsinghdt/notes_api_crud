@@ -1,14 +1,22 @@
-# Notes API (In-Memory)
+# Notes API (In-Memory) with User Authentication
 
-A simple CRUD Notes API built with Node.js and Express, using in-memory storage.
+A simple CRUD Notes API built with Node.js and Express, using in-memory storage and JWT-based user authentication.
 
 ## Features
 
-- Create, Read, Update, Delete notes
+- User registration and login (with bcrypt password hashing)
+- JWT authentication for protected routes
+- CRUD for notes (Create, Read, Update, Delete)
 - Input validation with express-validator
-- Error handling for invalid input and missing resources
 
-## Endpoints
+## Auth Endpoints
+
+| Method | Endpoint    | Description                                 |
+|--------|-------------|---------------------------------------------|
+| POST   | /register   | Register a new user (`username`, `password`)|
+| POST   | /login      | Login and receive a JWT token               |
+
+## Notes Endpoints (Protected)
 
 | Method | Endpoint        | Description                                      |
 |--------|----------------|--------------------------------------------------|
@@ -17,6 +25,32 @@ A simple CRUD Notes API built with Node.js and Express, using in-memory storage.
 | GET    | /notes/:id     | Get a single note by ID                          |
 | PUT    | /notes/:id     | Update a note (title/content)                    |
 | DELETE | /notes/:id     | Delete a note                                    |
+
+## Usage
+
+1. **Register:**  
+   `POST /register`  
+   Body:  
+   ```json
+   { "username": "alice", "password": "yourpassword" }
+   ```
+
+2. **Login:**  
+   `POST /login`  
+   Body:  
+   ```json
+   { "username": "alice", "password": "yourpassword" }
+   ```
+   Response:  
+   ```json
+   { "token": "..." }
+   ```
+
+3. **Use JWT for Notes Endpoints:**  
+   Add header to all `/notes` requests:  
+   ```
+   Authorization: Bearer <token>
+   ```
 
 ## Getting Started
 
