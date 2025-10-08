@@ -1,30 +1,92 @@
-# Notes API (In-Memory) with User Authentication
+Here’s an updated `README.md` section to reflect your new features: **filters, pagination, sorting, validation, and error handling** for both Notes and Tasks.
 
-A simple CRUD Notes API built with Node.js and Express, using in-memory storage and JWT-based user authentication.
+You can copy and paste this into your `README.md`, replacing or updating the relevant sections.
+
+---
+
+```markdown
+# Notes & Tasks API (with MongoDB, JWT Auth, Validation, Filters, Pagination, Sorting)
+
+A full-featured API for managing notes and tasks, with user authentication, MongoDB storage, validation, filtering, pagination, and sorting.
+
+---
 
 ## Features
 
 - User registration and login (with bcrypt password hashing)
 - JWT authentication for protected routes
-- CRUD for notes (Create, Read, Update, Delete)
+- CRUD for notes and tasks (Create, Read, Update, Delete)
 - Input validation with express-validator
+- Filtering, pagination, and sorting for listing endpoints
+- Error handling for invalid input and server errors
 
-## Auth Endpoints
+---
+
+## Endpoints
+
+### Auth
 
 | Method | Endpoint    | Description                                 |
 |--------|-------------|---------------------------------------------|
 | POST   | /register   | Register a new user (`username`, `password`)|
 | POST   | /login      | Login and receive a JWT token               |
 
-## Notes Endpoints (Protected)
+### Notes (Protected)
 
 | Method | Endpoint        | Description                                      |
 |--------|----------------|--------------------------------------------------|
-| POST   | /notes         | Create a note (expects `{ title, content }`)     |
-| GET    | /notes         | Get all notes                                    |
+| POST   | /notes         | Create a note (`title`, `content`)               |
+| GET    | /notes         | Get all notes (with filters, pagination, sorting)|
 | GET    | /notes/:id     | Get a single note by ID                          |
-| PUT    | /notes/:id     | Update a note (title/content)                    |
+| PUT    | /notes/:id     | Update a note                                    |
 | DELETE | /notes/:id     | Delete a note                                    |
+
+### Tasks (Protected)
+
+| Method | Endpoint        | Description                                      |
+|--------|----------------|--------------------------------------------------|
+| POST   | /tasks         | Create a task (`title`, `description`)           |
+| GET    | /tasks         | Get all tasks (with filters, pagination, sorting)|
+| GET    | /tasks/:id     | Get a single task by ID                          |
+| PUT    | /tasks/:id     | Update a task                                    |
+| DELETE | /tasks/:id     | Delete a task                                    |
+
+---
+
+## Listing: Filters, Pagination, Sorting
+
+### Query Parameters (for `/notes` and `/tasks`)
+
+- `title` — Filter by title (partial match, case-insensitive)
+- `completed` — (tasks only) Filter by completion status (`true` or `false`)
+- `limit` — Number of results per page (default: 10, max: 100)
+- `skip` — Number of results to skip (for pagination)
+- `sort` — Sort by field and order, e.g. `sort=createdAt:desc` or `sort=title:asc`
+
+**Examples:**
+- `/notes?title=meeting&limit=5&skip=10&sort=title:desc`
+- `/tasks?completed=true&sort=createdAt:desc`
+
+---
+
+## Validation & Error Handling
+
+- All create/update endpoints validate required fields (e.g., `title` for tasks/notes).
+- Pagination and sorting parameters are validated.
+- On validation error, response is:
+  ```json
+  {
+    "errors": [
+      { "msg": "Title is required", "param": "title", ... }
+    ]
+  }
+  ```
+- On server error, response is:
+  ```json
+  { "error": "Something went wrong!" }
+  ```
+
+---
 
 ## Usage
 
@@ -46,52 +108,16 @@ A simple CRUD Notes API built with Node.js and Express, using in-memory storage 
    { "token": "..." }
    ```
 
-3. **Use JWT for Notes Endpoints:**  
-   Add header to all `/notes` requests:  
+3. **Use JWT for Notes/Tasks Endpoints:**  
+   Add header to all `/notes` and `/tasks` requests:  
    ```
    Authorization: Bearer <token>
    ```
 
-## Getting Started
+---
 
-### Prerequisites
-
-- [Node.js](https://nodejs.org/)
-- [npm](https://www.npmjs.com/)
-
-### Installation
-
-```bash
-git clone https://github.com/YOUR_USERNAME/notes_api_crud.git
-cd notes_api_crud
-npm install
-```
-
-### Running the Server
-
-```bash
-node index.js
-```
-
-The API will be available at `http://localhost:3000`.
-
-### Testing with Postman
-
-See the endpoint table above.  
-Send JSON bodies for POST/PUT requests, e.g.:
-
-```json
-{
-  "title": "Sample Note",
-  "content": "This is a note."
-}
-```
-
-### Validation
-
-- Both `title` and `content` are required for creating a note.
-- `id` must be a positive integer for single note operations.
 
 ## License
 
 MIT
+```
