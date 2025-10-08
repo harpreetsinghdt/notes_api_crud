@@ -2,13 +2,13 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const { MongoClient, ObjectId } = require('mongodb');
-
+require('dotenv').config();
 const { body, param, validationResult } = require("express-validator");
 
 const app = express();
 app.use(express.json());
 
-const uri = 'mongodb+srv://myAtlasDBUser:myAtlasDBPassword@myatlasclusteredu.ygk8drg.mongodb.net/';
+const uri = process.env.MONGODB_URI;
 const client = new MongoClient(uri);
 
 let users, notes, tasks;
