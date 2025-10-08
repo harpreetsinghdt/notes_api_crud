@@ -1,10 +1,5 @@
-Here’s an updated `README.md` section to reflect your new features: **filters, pagination, sorting, validation, and error handling** for both Notes and Tasks.
 
-You can copy and paste this into your `README.md`, replacing or updating the relevant sections.
 
----
-
-```markdown
 # Notes & Tasks API (with MongoDB, JWT Auth, Validation, Filters, Pagination, Sorting)
 
 A full-featured API for managing notes and tasks, with user authentication, MongoDB storage, validation, filtering, pagination, and sorting.
@@ -120,4 +115,3 @@ A full-featured API for managing notes and tasks, with user authentication, Mong
 ## License
 
 MIT
-```
